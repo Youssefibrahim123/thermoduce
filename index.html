@@ -1,0 +1,1478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>THERMODUCE — Passive Double-Layer Thermal Shield for Al-Asmarat</title>
+<meta name="description" content="THERMODUCE (Team 10129, STEM High School for Boys – 6th of October): A passive double-layer thermal insulation panel of 45°-perforated XPS foam shielded by natural Giant Reed, engineered to cool resettlement housing in Al-Asmarat, Cairo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f3eb;
+  --card:#fffdf9;
+  --ink:#142224;
+  --mute:#526566;
+  --line:#dfd5c3;
+  --cool:#0f766e;
+  --heat:#c2410c;
+  --reed:#a16207;
+  --xps:#1d6fa5;
+  --wood:#966235;
+  --v1:#fbf8f1;
+  --v2:#e7decb;
+  --shadow:0 12px 30px rgba(20,34,36,.07);
+  --shadow-lg:0 22px 46px rgba(20,34,36,.11);
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0b1416;
+    --card:#122024;
+    --ink:#edf3ee;
+    --mute:#94aba8;
+    --line:#23373b;
+    --cool:#2dd4bf;
+    --heat:#fb923c;
+    --reed:#f59e0b;
+    --xps:#38bdf8;
+    --wood:#c9925e;
+    --v1:#152529;
+    --v2:#091113;
+    --shadow:0 14px 32px rgba(0,0,0,.32);
+    --shadow-lg:0 24px 50px rgba(0,0,0,.45);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0b1416;
+  --card:#122024;
+  --ink:#edf3ee;
+  --mute:#94aba8;
+  --line:#23373b;
+  --cool:#2dd4bf;
+  --heat:#fb923c;
+  --reed:#f59e0b;
+  --xps:#38bdf8;
+  --wood:#c9925e;
+  --v1:#152529;
+  --v2:#091113;
+  --shadow:0 14px 32px rgba(0,0,0,.32);
+  --shadow-lg:0 24px 50px rgba(0,0,0,.45);
+  color-scheme:dark;
+}
+html{scroll-behavior:smooth;scroll-padding-top:calc(74px + env(safe-area-inset-top,0px))}
+*,*::before,*::after{box-sizing:inherit}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:400 1rem/1.68 "Plus Jakarta Sans",system-ui,-apple-system,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+h1,h2,h3,h4{
+  font-family:"Fraunces",Georgia,serif;
+  font-variation-settings:"opsz" 72;
+  line-height:1.1;
+  letter-spacing:-.02em;
+  margin:.18em 0 .45em;
+}
+h1{font-size:clamp(2.5rem,6vw,4.5rem);font-weight:600}
+h2{font-size:clamp(1.8rem,3.8vw,2.8rem);font-weight:600}
+h3{font-size:clamp(1.15rem,2vw,1.4rem);font-weight:600}
+p{margin:.6em 0;max-width:62ch;color:var(--ink)}
+a{color:inherit}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.5rem;
+  font:700 .74rem/1 "Plus Jakarta Sans",sans-serif;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--reed);
+}
+.eyebrow::before{content:"";width:18px;height:1.5px;background:var(--reed);display:inline-block}
+.note{font-size:.86rem;color:var(--mute)}
+.cool{color:var(--cool)}.hot{color:var(--heat)}.reed-c{color:var(--reed)}.xps-c{color:var(--xps)}
+
+/* Top Scroll Progress Bar */
+.progress-bar{
+  position:fixed;top:env(safe-area-inset-top,0px);left:0;height:2px;width:0%;
+  background:linear-gradient(90deg,var(--reed),var(--cool));
+  z-index:30;pointer-events:none;transition:width .08s linear;
+}
+
+/* Sticky Navigation */
+.nav{
+  position:sticky;top:env(safe-area-inset-top,0px);z-index:20;
+  display:flex;align-items:center;gap:1rem;
+  padding:.72rem clamp(1rem,4vw,2.4rem);
+  background:color-mix(in srgb,var(--bg) 86%,transparent);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.brand{display:inline-flex;align-items:center;gap:.65rem;text-decoration:none;white-space:nowrap}
+.brand svg{width:30px;height:30px;flex-shrink:0}
+.brand-name{font-family:"Fraunces",Georgia,serif;font-weight:700;font-size:1.12rem;letter-spacing:.04em}
+.brand-tag{
+  font:600 .68rem/1 "JetBrains Mono",monospace;
+  padding:.24rem .5rem;border-radius:99px;
+  border:1px solid var(--line);background:var(--card);color:var(--mute);
+}
+.nav nav{
+  display:flex;gap:1.15rem;margin-left:auto;overflow-x:auto;scrollbar-width:none;
+  font-size:.88rem;font-weight:500;align-items:center;
+}
+.nav nav a{
+  text-decoration:none;color:var(--mute);white-space:nowrap;
+  padding:.25rem 0;border-bottom:2px solid transparent;
+  transition:color .2s ease,border-color .2s ease;
+}
+.nav nav a:hover,.nav nav a.active{color:var(--ink)}
+.nav nav a.active{border-bottom-color:var(--cool)}
+.theme-btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:36px;height:36px;border-radius:99px;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);
+  cursor:pointer;flex-shrink:0;
+  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
+}
+.theme-btn:hover{transform:translateY(-2px);border-color:var(--ink);box-shadow:var(--shadow)}
+.theme-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* Containers */
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(1rem,4vw,2.4rem)}
+.sec{padding:clamp(3.5rem,7.5vw,6.2rem) 0}
+.alt-band{background:var(--card);border-block:1px solid var(--line)}
+
+/* Buttons & Pills */
+.btn{
+  display:inline-flex;align-items:center;gap:.45rem;
+  padding:.82rem 1.45rem;border-radius:99px;
+  background:var(--ink);color:var(--bg);
+  text-decoration:none;font-weight:600;font-size:.92rem;
+  border:1px solid var(--ink);cursor:pointer;
+  transition:transform .22s ease,box-shadow .22s ease,background-color .2s ease;
+}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.btn.alt{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.alt:hover{border-color:var(--ink);background:color-mix(in srgb,var(--ink) 4%,transparent)}
+.pill{
+  appearance:none;border:1px solid var(--line);
+  background:color-mix(in srgb,var(--card) 92%,transparent);
+  color:var(--ink);font:600 .76rem/1 "Plus Jakarta Sans",sans-serif;
+  padding:.44rem .78rem;border-radius:99px;cursor:pointer;
+  transition:transform .18s ease,border-color .18s ease,background-color .18s ease,color .18s ease;
+}
+.pill:hover{transform:translateY(-1px);border-color:var(--ink)}
+.pill.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pill.ghost{background:transparent;color:var(--mute)}
+.pill.ghost:hover{color:var(--ink)}
+
+/* 1. Cinematic Editorial Hero */
+.hero{
+  padding:clamp(3.2rem,7vw,5.8rem) 0 clamp(2.8rem,5vw,4.4rem);
+  position:relative;
+  border-bottom:1px solid var(--line);
+  background:radial-gradient(80% 70% at 80% 10%,color-mix(in srgb,var(--reed) 9%,transparent),transparent 70%),
+             radial-gradient(60% 60% at 15% 85%,color-mix(in srgb,var(--cool) 8%,transparent),transparent 70%);
+}
+.hero-inner{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:2rem;align-items:end}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:.55rem;
+  padding:.38rem .85rem;border-radius:99px;
+  border:1px solid var(--line);background:var(--card);
+  font:600 .74rem/1.2 "JetBrains Mono",monospace;color:var(--mute);
+  margin-bottom:1.1rem;
+}
+.hero-badge i{width:7px;height:7px;border-radius:50%;background:var(--cool);display:inline-block}
+.hero-lead{font-size:clamp(1.04rem,1.5vw,1.2rem);color:var(--mute);max-width:56ch;margin:.9rem 0 1.6rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.75rem}
+.hero-meta-card{
+  padding:1.25rem 1.4rem;border-radius:20px;
+  background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);
+  font-size:.85rem;
+}
+.hero-meta-card b{display:block;font-family:"Fraunces",Georgia,serif;font-size:1.05rem;margin-bottom:.25rem}
+.kpi-strip{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;
+  margin-top:clamp(2.2rem,4vw,3.2rem);
+}
+.kpi{
+  padding:1.25rem 1.35rem;border-radius:20px;
+  background:var(--card);border:1px solid var(--line);
+  transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease;
+}
+.kpi:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--ink) 30%,var(--line));box-shadow:var(--shadow)}
+.kpi-num{font:700 clamp(1.7rem,2.8vw,2.35rem)/1.05 "Fraunces",Georgia,serif;color:var(--cool);display:block}
+.kpi-label{font-weight:600;font-size:.88rem;margin-top:.35rem;display:block}
+.kpi-sub{font-size:.76rem;color:var(--mute);display:block;margin-top:.15rem}
+
+/* 2. Interactive 3D Scrollytelling */
+.story{
+  display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.15fr);
+  gap:clamp(1.5rem,4vw,3.8rem);align-items:start;
+}
+.steps{order:1}
+.step{
+  min-height:82svh;display:flex;flex-direction:column;justify-content:center;
+  padding:2.8rem 0;border-bottom:1px dashed color-mix(in srgb,var(--line) 75%,transparent);
+}
+.step:last-child{border-bottom:none}
+.step-num{font:700 .75rem/1 "JetBrains Mono",monospace;color:var(--mute);margin-bottom:.5rem}
+.mini-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:.7rem;margin:1.1rem 0}
+.mini-stat{
+  padding:.85rem 1rem;border-radius:16px;background:var(--card);border:1px solid var(--line);
+}
+.mini-stat b{display:block;font:700 1.45rem/1.1 "Fraunces",Georgia,serif}
+.mini-stat span{font-size:.76rem;color:var(--mute)}
+ul.tick{padding:0;list-style:none;margin:.8rem 0}
+ul.tick li{padding-left:1.45rem;position:relative;margin:.4rem 0;font-size:.94rem}
+ul.tick li::before{content:"✓";position:absolute;left:0;color:var(--cool);font-weight:700}
+
+.viewer{
+  order:2;position:sticky;top:calc(78px + env(safe-area-inset-top,0px));
+  height:calc(100svh - 104px - env(safe-area-inset-top,0px));
+  min-height:460px;max-height:760px;
+  border-radius:26px;overflow:hidden;
+  background:radial-gradient(120% 100% at 50% 28%,var(--v1),var(--v2));
+  border:1px solid var(--line);box-shadow:var(--shadow-lg);
+}
+#gl,#gl canvas{width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
+#gl canvas:active{cursor:grabbing}
+.hud-top{
+  position:absolute;left:14px;right:14px;top:14px;
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem;
+  pointer-events:none;z-index:3;
+}
+.hud-tag{
+  padding:.36rem .8rem;border-radius:99px;
+  background:color-mix(in srgb,var(--card) 92%,transparent);
+  backdrop-filter:blur(8px);border:1px solid var(--line);
+  font:600 .76rem/1 "Plus Jakarta Sans",sans-serif;pointer-events:auto;
+}
+.hud-modes{display:flex;flex-wrap:wrap;gap:.3rem;pointer-events:auto}
+.hud-zoom{
+  position:absolute;right:14px;bottom:68px;display:flex;flex-direction:column;gap:.35rem;z-index:3;
+}
+.z-btn{
+  width:32px;height:32px;border-radius:10px;border:1px solid var(--line);
+  background:color-mix(in srgb,var(--card) 90%,transparent);backdrop-filter:blur(6px);
+  color:var(--ink);font:700 1rem/1 "JetBrains Mono",monospace;cursor:pointer;
+  transition:border-color .18s ease,transform .18s ease;
+}
+.z-btn:hover{border-color:var(--ink);transform:scale(1.05)}
+.hud-bottom{
+  position:absolute;left:14px;right:14px;bottom:14px;
+  display:flex;flex-wrap:wrap;align-items:center;gap:.65rem;
+  padding:.48rem .85rem;border-radius:16px;
+  background:color-mix(in srgb,var(--card) 88%,transparent);
+  backdrop-filter:blur(8px);border:1px solid var(--line);
+  font-size:.78rem;color:var(--mute);z-index:3;
+}
+.hud-bottom input[type="range"]{flex:1;min-width:90px;accent-color:var(--xps);cursor:pointer}
+.nogl-msg{display:none;position:absolute;inset:0;margin:0;place-items:center;text-align:center;padding:2rem}
+.nogl .nogl-msg{display:grid}
+
+/* 3. Interactive Thermal & Prototype Engineering Lab */
+.presets{display:flex;flex-wrap:wrap;gap:.45rem;margin:1.3rem 0}
+.lab-layout{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.22fr);gap:1.4rem;align-items:start}
+.panel{
+  padding:clamp(1.2rem,2.6vw,1.7rem);border-radius:24px;
+  background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);
+}
+.ctrl{margin:1.05rem 0}
+.ctrl:first-child{margin-top:0}
+.ctrl-head{display:flex;justify-content:space-between;align-items:baseline;gap:.6rem;margin-bottom:.35rem;font-size:.88rem}
+.ctrl-head label{font-weight:600}
+.ctrl-val{font:700 .82rem/1 "JetBrains Mono",monospace;color:var(--reed)}
+.ctrl input[type="range"]{width:100%;accent-color:var(--cool);cursor:pointer}
+.ctrl input[type="range"]:disabled{opacity:.4;cursor:not-allowed}
+.seg-group{display:flex;flex-wrap:wrap;gap:.38rem;margin-top:.4rem}
+.toggle-box{
+  display:flex;align-items:center;justify-content:space-between;gap:.8rem;
+  padding:.72rem .9rem;border-radius:15px;
+  background:var(--bg);border:1px solid var(--line);margin:.75rem 0;font-size:.86rem;
+}
+.toggle-box b{display:block;font-weight:600}
+.toggle-box small{color:var(--mute);font-size:.75rem}
+.switch{position:relative;display:inline-block;width:42px;height:24px;flex-shrink:0}
+.switch input{opacity:0;width:0;height:0}
+.switch i{position:absolute;inset:0;border-radius:99px;background:var(--line);cursor:pointer;transition:background-color .2s ease}
+.switch i::before{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:var(--card);transition:transform .2s ease}
+.switch input:checked+i{background:var(--cool)}
+.switch input:checked+i::before{transform:translateX(18px)}
+
+.temp-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;margin-bottom:1rem}
+.t-card{
+  padding:1rem;border-radius:18px;background:var(--bg);border:1px solid var(--line);
+}
+.t-card.win{border-color:var(--cool);background:color-mix(in srgb,var(--cool) 7%,var(--card))}
+.t-card small{display:block;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
+.t-card b{display:block;font:700 clamp(1.5rem,2.4vw,2rem)/1.15 "Fraunces",Georgia,serif;margin:.25rem 0}
+.health-pill{
+  display:inline-flex;align-items:center;gap:.35rem;
+  padding:.22rem .62rem;border-radius:99px;font-size:.72rem;font-weight:700;
+  border:1px solid var(--line);margin-top:.2rem;
+}
+.health-pill.safe{color:var(--cool);border-color:color-mix(in srgb,var(--cool) 45%,var(--line));background:color-mix(in srgb,var(--cool) 10%,var(--card))}
+.health-pill.mod{color:var(--reed);border-color:color-mix(in srgb,var(--reed) 45%,var(--line));background:color-mix(in srgb,var(--reed) 10%,var(--card))}
+.health-pill.risk{color:var(--heat);border-color:color-mix(in srgb,var(--heat) 45%,var(--line));background:color-mix(in srgb,var(--heat) 10%,var(--card))}
+
+.viz-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:.9rem;margin-bottom:1rem}
+.viz-box{padding:.9rem;border-radius:18px;background:var(--bg);border:1px solid var(--line)}
+.viz-box-title{font:700 .72rem/1 "JetBrains Mono",monospace;text-transform:uppercase;color:var(--mute);margin-bottom:.5rem;display:flex;justify-content:space-between;gap:.4rem}
+.viz-box svg{width:100%;height:auto;display:block}
+
+.telemetry{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem}
+.tel{padding:.75rem .85rem;border-radius:14px;background:var(--bg);border:1px solid var(--line)}
+.tel small{display:block;font-size:.7rem;color:var(--mute)}
+.tel b{display:block;font:700 1rem/1.3 "JetBrains Mono",monospace;margin-top:.12rem}
+.tel span{font-size:.7rem;color:var(--mute)}
+.tel span.pass{color:var(--cool);font-weight:700}
+.tel span.over{color:var(--heat);font-weight:700}
+
+/* 4. Evidence, Physics & Iteration */
+.bars{max-width:780px;margin:1.5rem 0}
+.bar-row{display:grid;grid-template-columns:minmax(120px,195px) 1fr;gap:.9rem;align-items:center;margin:.78rem 0;font-size:.92rem}
+.bar-track{position:relative;height:32px;border-radius:10px;background:var(--line);overflow:visible}
+.bar-fill{
+  display:block;height:100%;width:0;border-radius:10px;background:var(--xps);
+  transition:width 1.15s cubic-bezier(.2,.8,.2,1);
+  padding:5px 11px;color:#fff;font:700 .84rem/22px "JetBrains Mono",monospace;white-space:nowrap;
+}
+.bar-track.win .bar-fill{background:var(--cool)}
+.bars.in .bar-fill{width:var(--w)}
+.bar-goal{position:absolute;left:calc(5/12*100%);top:-6px;bottom:-6px;border-left:2px dashed var(--heat)}
+
+.tabs-bar{display:flex;flex-wrap:wrap;gap:.45rem;margin:1.2rem 0}
+.tab-panel{padding:clamp(1.2rem,3vw,1.8rem);border-radius:22px;background:var(--bg);border:1px solid var(--line)}
+.tab-badge{
+  display:inline-block;padding:.24rem .7rem;border-radius:99px;
+  background:var(--card);border:1px solid var(--line);
+  font:600 .76rem/1.2 "JetBrains Mono",monospace;color:var(--reed);margin-bottom:.7rem;
+}
+.spec-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:.75rem;margin-top:1.1rem}
+.spec-item{padding:.85rem 1rem;border-radius:15px;background:var(--card);border:1px solid var(--line);font-size:.86rem}
+
+.iter-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:1rem;margin-top:1.4rem}
+.iter-card{
+  padding:1.35rem;border-radius:20px;background:var(--card);border:1px solid var(--line);
+  display:grid;gap:.65rem;
+}
+.iter-tag{font:700 .72rem/1 "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.08em}
+
+/* 5. Benchmark, Scaling & SDGs */
+.bench-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:1rem;margin:1.5rem 0}
+.card{
+  padding:1.35rem;border-radius:20px;background:var(--card);border:1px solid var(--line);
+  transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease;
+}
+.card:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--ink) 30%,var(--line));box-shadow:var(--shadow)}
+.card.featured{border-color:var(--cool);background:color-mix(in srgb,var(--cool) 5%,var(--card))}
+.table-wrap{overflow-x:auto;border-radius:20px;border:1px solid var(--line);background:var(--card);margin-top:1.2rem}
+table{width:100%;border-collapse:collapse;font-size:.88rem;text-align:left}
+th,td{padding:.85rem 1rem;border-bottom:1px solid var(--line)}
+th{font:700 .74rem/1.2 "JetBrains Mono",monospace;text-transform:uppercase;color:var(--mute);background:var(--bg)}
+tr:last-child td{border-bottom:none}
+
+.scale-box{
+  margin-top:2rem;padding:clamp(1.3rem,3vw,1.9rem);border-radius:24px;
+  background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);
+}
+.scale-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:.85rem;margin-top:1.1rem}
+.scale-stat{padding:1rem;border-radius:16px;background:var(--bg);border:1px solid var(--line)}
+.scale-stat b{display:block;font:700 1.6rem/1.1 "Fraunces",Georgia,serif;color:var(--cool)}
+.scale-stat span{font-size:.78rem;color:var(--mute)}
+
+.sdg-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:1.8rem}
+.sdg{
+  padding:1.25rem;border-radius:20px;background:var(--card);border:1px solid var(--line);
+  border-top:4px solid var(--cool);
+}
+.sdg.s11{border-top-color:var(--reed)}
+.sdg.s13{border-top-color:var(--xps)}
+.sdg b{font-family:"JetBrains Mono",monospace;font-size:.82rem;color:var(--mute)}
+.sdg h3{margin:.25rem 0 .35rem}
+
+/* 6. Contact Us & Footer */
+.contact-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1rem;margin-bottom:1.5rem}
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:1rem}
+.contact-card{
+  display:flex;flex-direction:column;justify-content:space-between;gap:.7rem;
+  padding:1.25rem 1.35rem;border-radius:20px;background:var(--card);border:1px solid var(--line);
+  transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease;
+}
+.contact-card:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--ink) 32%,var(--line));box-shadow:var(--shadow)}
+.contact-top{display:flex;align-items:center;gap:.75rem}
+.avatar{
+  width:38px;height:38px;border-radius:99px;display:grid;place-items:center;
+  background:color-mix(in srgb,var(--cool) 14%,var(--bg));color:var(--cool);
+  font:700 .82rem/1 "JetBrains Mono",monospace;flex-shrink:0;border:1px solid var(--line);
+}
+.contact-card h3{margin:0;font-size:1.12rem}
+.contact-row{display:flex;align-items:flex-start;justify-content:space-between;gap:.6rem}
+.contact-mail{font-size:.84rem;color:var(--cool);text-decoration:none;overflow-wrap:anywhere;word-break:break-word;line-height:1.45}
+.contact-mail:hover{text-decoration:underline}
+.copy-btn{
+  appearance:none;border:1px solid var(--line);background:var(--bg);color:var(--mute);
+  font:600 .72rem/1 "Plus Jakarta Sans",sans-serif;padding:.38rem .65rem;border-radius:99px;
+  cursor:pointer;white-space:nowrap;flex-shrink:0;transition:all .18s ease;
+}
+.copy-btn:hover{border-color:var(--ink);color:var(--ink)}
+.copy-btn.copied{background:var(--cool);border-color:var(--cool);color:#fff}
+
+footer{
+  padding:3.2rem clamp(1rem,4vw,2.4rem);text-align:center;
+  color:var(--mute);font-size:.88rem;border-top:1px solid var(--line);
+}
+footer ul{list-style:none;padding:0;margin:1rem 0;display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center}
+footer li{padding:.32rem .85rem;border-radius:99px;border:1px solid var(--line);color:var(--ink);background:var(--card);font-size:.84rem}
+
+/* Responsive */
+@media(max-width:960px){
+  .hero-inner,.story,.lab-layout,.viz-grid{grid-template-columns:1fr}
+  .kpi-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .viewer{order:0;height:46svh;min-height:330px;top:calc(60px + env(safe-area-inset-top,0px));border-radius:20px;z-index:5}
+  .step{min-height:auto;padding:2.2rem 0}
+  .temp-cards,.telemetry,.sdg-grid{grid-template-columns:1fr}
+}
+@media(max-width:540px){
+  .kpi-strip{grid-template-columns:1fr}
+  .bar-row{grid-template-columns:1fr;gap:.25rem}
+  .brand-tag{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .bar-fill,.btn,.card,.kpi,.pill,.contact-card,.theme-btn{transition:none}
+  .btn:hover,.card:hover,.kpi:hover,.pill:hover,.contact-card:hover,.theme-btn:hover{transform:none}
+}
+</style>
+</head>
+<body>
+<div class="progress-bar" id="progressBar" aria-hidden="true"></div>
+
+<!-- Sticky Frosted-Glass Navbar -->
+<header class="nav">
+  <a class="brand" href="#hero" aria-label="THERMODUCE Home">
+    <svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
+      <rect x="2" y="2" width="32" height="32" rx="9" stroke="currentColor" stroke-width="1.8"/>
+      <rect x="7" y="7" width="22" height="6" rx="3" fill="var(--reed)"/>
+      <rect x="7" y="15" width="22" height="10" rx="2.5" fill="var(--xps)"/>
+      <line x1="12" y1="15" x2="17" y2="25" stroke="var(--bg)" stroke-width="2" stroke-linecap="round"/>
+      <line x1="20" y1="15" x2="25" y2="25" stroke="var(--bg)" stroke-width="2" stroke-linecap="round"/>
+      <rect x="7" y="27" width="22" height="2.6" rx="1.3" fill="var(--wood)"/>
+    </svg>
+    <span class="brand-name">THERMODUCE</span>
+    <span class="brand-tag">TEAM 10129</span>
+  </a>
+  <nav aria-label="Primary sections">
+    <a href="#hero" class="active">Overview</a>
+    <a href="#story">3D Prototype</a>
+    <a href="#lab">Thermal Lab</a>
+    <a href="#evidence">Evidence</a>
+    <a href="#benchmark">Scaling</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <button class="theme-btn" id="themeBtn" type="button" aria-label="Toggle light and dark theme" title="Toggle light / dark theme">
+    <svg id="themeIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
+  </button>
+</header>
+
+<!-- 1. Cinematic Editorial Hero -->
+<section class="hero" id="hero">
+  <div class="wrap">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-badge"><i></i>STEM High School for Boys · 6th of October · Grade 10 Capstone · Team 10129</div>
+        <h1>Keeping Al-Asmarat cool, <span class="cool">layer by layer.</span></h1>
+        <p class="hero-lead">A passive, double-layer architectural insulation panel combining a <b>45°-perforated closed-cell XPS core</b> with a natural <b>UV-absorbing Giant Reed</b> exterior shield—engineered to drop indoor heat in Cairo’s resettlement housing by <b>10.5 °C</b>.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#story">Explore 3D Prototype ↓</a>
+          <a class="btn alt" href="#lab">Open Thermal Lab</a>
+        </div>
+      </div>
+      <div class="hero-meta-card">
+        <b>Al-Asmarat District, Cairo</b>
+        <p class="note" style="margin:.2rem 0 .6rem">18,500 residents across 405 uninsulated clay-brick &amp; concrete blocks where bedrooms average 32.2 °C and peak at 36.7 °C.</p>
+        <div class="mono" style="font-size:.76rem;color:var(--cool)">Target: ≤ 27.0 °C WHO Health Line · 2026–2027</div>
+      </div>
+    </div>
+
+    <div class="kpi-strip">
+      <div class="kpi">
+        <span class="kpi-num" data-count="10.5" data-dec="1" data-suf=" °C">10.5 °C</span>
+        <span class="kpi-label">Measured Cooling</span>
+        <span class="kpi-sub">±0.1 °C in direct sun trials</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-num reed-c" data-count="92" data-dec="0" data-suf="%">92%</span>
+        <span class="kpi-label">UV Radiation Blocked</span>
+        <span class="kpi-sub">20–25% natural Giant Reed lignin</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-num xps-c" data-count="22.6" data-dec="1" data-suf=" K/W">22.6 K/W</span>
+        <span class="kpi-label">Thermal Resistance</span>
+        <span class="kpi-sub">~12× higher than 25 cm red brick</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-num" data-count="950" data-dec="0" data-suf=" g">950 g</span>
+        <span class="kpi-label">Prototype Mass</span>
+        <span class="kpi-sub">&gt;60% recycled · well under 5 kg limit</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Interactive 3D Scrollytelling Architecture -->
+<section class="sec" id="story">
+  <div class="wrap story">
+    <div class="steps">
+      <article class="step" data-mode="assembled" data-tag="Assembled THERMODUCE Prototype">
+        <span class="step-num">CHAPTER 01 / 06</span>
+        <span class="eyebrow">The Grand Challenge</span>
+        <h2>Homes that trap the Cairo sun</h2>
+        <p>Al-Asmarat houses <b>18,500 residents across 405 buildings</b> built with uninsulated 25 cm clay-brick and concrete walls. As Egypt warms by <b>+0.53 °C per decade</b>, these masonry envelopes soak up daytime solar radiation and re-radiate it indoors.</p>
+        <div class="mini-stats">
+          <div class="mini-stat"><b class="hot">32.2 °C</b><span>average bedroom</span></div>
+          <div class="mini-stat"><b class="hot">36.7 °C</b><span>peak indoor temp</span></div>
+          <div class="mini-stat"><b class="cool">27.0 °C</b><span>health-risk threshold</span></div>
+        </div>
+        <p class="note">Indoors is +3 °C hotter than outdoors in 75% of cases. Above 27 °C, residents face cardiovascular strain, heart twinges, broken sleep, and aggravated respiratory disorders.</p>
+      </article>
+
+      <article class="step" data-mode="reed" data-tag="Layer 1 · Giant Reed UV Shield">
+        <span class="step-num">CHAPTER 02 / 06</span>
+        <span class="eyebrow">Layer 1 · Natural Sunscreen</span>
+        <h2>Giant Reed UV Shield</h2>
+        <p>Unprotected XPS foam degrades and cracks under intense UV light. We clad the exterior with <b>59 natural Giant Reed stalks</b>—containing <b>20–25% lignin</b> alongside ferulic and p-coumaric acids that strongly absorb UV.</p>
+        <ul class="tick">
+          <li>48 upright rods (9 cm) around all four walls + 11 horizontal rods (26 cm) across the lid</li>
+          <li>Beer–Lambert attenuation yields ~0 direct wall transmission</li>
+          <li>Even accounting for round-stalk gaps at Al-Asmarat’s 6.556° solar zenith angle, only <b>8%</b> of UV reaches the foam (<b>92% blocked</b>)</li>
+        </ul>
+      </article>
+
+      <article class="step" data-mode="xps" data-tag="Layer 2 · Closed-Cell XPS Core">
+        <span class="step-num">CHAPTER 03 / 06</span>
+        <span class="eyebrow">Layer 2 · Thermal Barrier</span>
+        <h2>5.0 cm Closed-Cell XPS Core</h2>
+        <p>Extruded Polystyrene (λ = 0.033–0.034 W/m·K) locks gas inside dense sealed cells to suppress conduction. For the same wall area, our XPS box transmitted just <b class="cool">0.393 W</b> versus <b class="hot">6.942 W</b> for 25 cm red brick—nearly <b>18× less heat flow</b>.</p>
+        <div class="mini-stats">
+          <div class="mini-stat"><b class="cool">22.6 K/W</b><span>THERMODUCE resistance</span></div>
+          <div class="mini-stat"><b class="hot">1.9 K/W</b><span>25 cm red brick</span></div>
+          <div class="mini-stat"><b class="xps-c">5.9 °C</b><span>vs. 5.0 °C for EPS foam</span></div>
+        </div>
+      </article>
+
+      <article class="step" data-mode="xray" data-tag="Layer 3 · 45° Air Channels (All 4 Sides + Lid)">
+        <span class="step-num">CHAPTER 04 / 06</span>
+        <span class="eyebrow">Layer 3 · Micro-Perforations</span>
+        <h2>45° Air Channels on Every Face</h2>
+        <p>Micro-channels (D ≤ 2 mm, 5 cm spacing) drilled at 45° across <b>all four vertical XPS walls and the top lid</b> trap stationary air (λ = 0.024 W/m·K), which conducts less heat than solid foam while suppressing internal convection.</p>
+        <ul class="tick">
+          <li>44 slanted channels total: 16 in the lid + 28 across all four side walls</li>
+          <li>45° inclination stretches path length by 41.4% from 5.0 cm to <b>7.07 cm</b> (L / cos 45°) and blocks straight-line radiation</li>
+          <li>Lifted measured cooling from 8.9 °C to <b class="cool">10.5 ± 0.1 °C</b></li>
+        </ul>
+      </article>
+
+      <article class="step" data-mode="xps" data-tag="Layer 4 · 4 Thin Wooden Side Panels">
+        <span class="step-num">CHAPTER 05 / 06</span>
+        <span class="eyebrow">Layer 4 · Interior Wall Simulation</span>
+        <h2>Four Thin Wooden Side Panels</h2>
+        <p>Inside the XPS shell, <b>four thin vertical wooden sheets</b> (two 9×14 cm and two 9×16 cm panels, 0.45 cm thick) are bonded to the inner sides, leaving an open, hollow interior cavity to simulate an Al-Asmarat room wall and house the temperature sensors.</p>
+        <p class="note">Explode the 3D model to inspect how the thin side sheets sit flush inside the XPS walls without forming a solid block.</p>
+      </article>
+
+      <article class="step" data-mode="heatflow" data-tag="Heat Flow · Solar Particle Simulation">
+        <span class="step-num">CHAPTER 06 / 06</span>
+        <span class="eyebrow">Iteration &amp; Validation</span>
+        <h2>Built to survive real heat &amp; vibration</h2>
+        <p>Early prototypes failed when super glue detached from smooth XPS under vibration. Mechanically roughening the XPS skin and switching to <b>MDF fast-bonding adhesive</b> (with hot-melt glue for the inner wooden sheets) created a resilient composite.</p>
+        <ul class="tick">
+          <li><b>950 ± 3 g</b> total mass (limit: 5,000 g)</li>
+          <li><b>2,016 ± 14.4 cm³</b> inner volume (limit: 6,000 cm³)</li>
+          <li><b>&gt;60% recycled &amp; reused materials</b></li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- Sticky 3D WebGL Stage -->
+    <aside class="viewer" id="viewer" aria-label="Interactive 3D model of the THERMODUCE prototype. Drag to rotate.">
+      <div id="gl"></div>
+      <div class="hud-top">
+        <span class="hud-tag" id="tag">Assembled THERMODUCE Prototype</span>
+        <div class="hud-modes" role="group" aria-label="3D view modes">
+          <button class="pill active" type="button" data-view="assembled" data-label="Assembled THERMODUCE Prototype">Assembled</button>
+          <button class="pill" type="button" data-view="exploded" data-label="Exploded Assembly">Exploded</button>
+          <button class="pill" type="button" data-view="reed" data-label="Layer 1 · Giant Reed UV Shield">Reed Shield</button>
+          <button class="pill" type="button" data-view="xps" data-label="Layers 2 &amp; 4 · XPS + Wood Sheets">XPS + Wood</button>
+          <button class="pill" type="button" data-view="xray" data-label="Layer 3 · 45° Air Channels (44 total)">45° X-Ray</button>
+          <button class="pill" type="button" data-view="heatflow" data-label="Heat Flow · Solar Particle Simulation">Heat Flow</button>
+        </div>
+      </div>
+
+      <div class="hud-zoom" aria-label="Camera zoom controls">
+        <button class="z-btn" type="button" id="zoomIn" title="Zoom in">+</button>
+        <button class="z-btn" type="button" id="zoomOut" title="Zoom out">−</button>
+      </div>
+
+      <div class="hud-bottom">
+        <label for="ex" style="font-weight:600;color:var(--ink)">Explode</label>
+        <input id="ex" type="range" min="0" max="100" value="0" aria-label="Explode 3D layers">
+        <button class="pill active" type="button" id="autoRotBtn">Auto-Rotate</button>
+        <button class="pill ghost" type="button" id="resetView">Reset</button>
+        <span class="mono" id="dimReadout" style="font-size:.72rem;white-space:nowrap">26×24×14 cm</span>
+      </div>
+      <p class="nogl-msg note">The interactive 3D prototype requires WebGL, which is unavailable in this browser.</p>
+    </aside>
+  </div>
+</section>
+
+<!-- 3. Interactive Thermal & Prototype Engineering Lab -->
+<section class="sec alt-band" id="lab">
+  <div class="wrap">
+    <span class="eyebrow">Interactive Engineering Workbench</span>
+    <h2>Thermal &amp; Prototype Lab</h2>
+    <p>Tune Cairo’s outdoor ambient temperature, prototype scale, XPS thickness, core material, and 45° perforations. Every adjustment updates the indoor temperature, 24-hour diurnal curve, wall cross-section, and the 3D prototype live.</p>
+
+    <div class="presets" role="group" aria-label="Quick scenario presets">
+      <button class="pill active" type="button" data-preset="summer">Cairo Summer (35 °C)</button>
+      <button class="pill" type="button" data-preset="heatwave">Extreme Heatwave (42 °C)</button>
+      <button class="pill" type="button" data-preset="spring">Mild Spring (28 °C)</button>
+      <button class="pill" type="button" data-preset="baseline">Pre-Channel Baseline</button>
+      <button class="pill" type="button" data-preset="double">Double-Thickness (10 cm)</button>
+    </div>
+
+    <div class="lab-layout">
+      <!-- Left Controls -->
+      <div class="panel">
+        <div class="ctrl">
+          <div class="ctrl-head"><label for="labTemp">Outdoor Ambient Temperature</label><span class="ctrl-val" id="labTempVal">35.0 °C</span></div>
+          <input id="labTemp" type="range" min="26" max="45" step="0.5" value="35">
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-head"><label for="labScale">Prototype Size Scale</label><span class="ctrl-val" id="labScaleVal">1.00× (26×24×14 cm)</span></div>
+          <input id="labScale" type="range" min="0.5" max="2.5" step="0.05" value="1">
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-head"><label for="labThick">XPS Core Thickness</label><span class="ctrl-val" id="labThickVal">5.0 cm</span></div>
+          <input id="labThick" type="range" min="2" max="10" step="0.5" value="5">
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-head"><label>Core Material</label></div>
+          <div class="seg-group" role="group" aria-label="Core material">
+            <button class="pill active" type="button" data-mat="xps">THERMODUCE XPS</button>
+            <button class="pill" type="button" data-mat="eps">EPS Foam</button>
+            <button class="pill" type="button" data-mat="brick">25 cm Red Brick</button>
+          </div>
+        </div>
+
+        <div class="toggle-box">
+          <span><b>Angled Air Channels (4 Sides + Lid)</b><small>Traps still air &amp; blocks straight-line radiation</small></span>
+          <label class="switch"><input id="labChOn" type="checkbox" checked aria-label="Toggle angled air channels"><i></i></label>
+        </div>
+
+        <div class="ctrl">
+          <div class="ctrl-head"><label for="labAngle">Channel Inclination Angle</label><span class="ctrl-val" id="labAngleVal">45°</span></div>
+          <input id="labAngle" type="range" min="0" max="60" step="5" value="45">
+        </div>
+
+        <div class="toggle-box">
+          <span><b>Giant Reed UV Shield</b><small id="reedStatusTxt">92% UV blocked · High weatherability</small></span>
+          <label class="switch"><input id="labReedOn" type="checkbox" checked aria-label="Toggle Giant Reed UV shield"><i></i></label>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem">
+          <button class="pill" type="button" id="labReset">Reset Defaults</button>
+          <button class="pill active" type="button" id="labSync3D">Inspect in 3D X-Ray ↑</button>
+        </div>
+      </div>
+
+      <!-- Right Dynamic Dashboard -->
+      <div class="panel">
+        <div class="temp-cards">
+          <div class="t-card">
+            <small>Uninsulated 25 cm Brick</small>
+            <b class="hot mono" id="outBrick">38.0 °C</b>
+            <span class="note">+3.0 °C heat-trap</span>
+          </div>
+          <div class="t-card">
+            <small>Standard Unmodified XPS</small>
+            <b class="xps-c mono" id="outBaseXps">29.1 °C</b>
+            <span class="note">−8.9 °C baseline</span>
+          </div>
+          <div class="t-card win">
+            <small>Configured THERMODUCE</small>
+            <b class="cool mono" id="outThermo">27.5 °C</b>
+            <span class="health-pill mod" id="healthPill">27–30 °C Moderate</span>
+          </div>
+        </div>
+
+        <div class="viz-grid">
+          <div class="viz-box">
+            <div class="viz-box-title"><span>24-Hour Cairo Diurnal Curve</span><span class="cool">WHO 27 °C Line</span></div>
+            <div id="diurnalSvg" aria-label="24-hour Cairo temperature curve"></div>
+          </div>
+          <div class="viz-box">
+            <div class="viz-box-title"><span>Live Wall Cross-Section</span><span id="svgThickTag">5.0 cm</span></div>
+            <div id="crossSvg" aria-label="Live wall cross-section diagram"></div>
+          </div>
+        </div>
+
+        <div class="telemetry">
+          <div class="tel"><small>Heat Flow (Q)</small><b id="telQ">0.393 W</b><span>vs. 6.942 W brick</span></div>
+          <div class="tel"><small>Thermal Resistance</small><b id="telRth">22.6 K/W</b><span>vs. 1.9 K/W brick</span></div>
+          <div class="tel"><small>Effective Path</small><b id="telPath">7.07 cm</b><span id="telPathSub">L / cos(45°)</span></div>
+          <div class="tel"><small>UV Attenuation</small><b id="telUV">92%</b><span id="telUVSub">8% gap transmittance</span></div>
+          <div class="tel"><small>Estimated Mass</small><b id="telMass">950 g</b><span class="pass" id="telMassSub">Pass (&lt; 5 kg)</span></div>
+          <div class="tel"><small>Inner Volume</small><b id="telVol">2,016 cm³</b><span class="pass" id="telVolSub">Pass (&lt; 6 L)</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Experimental Evidence, Physics & Iteration -->
+<section class="sec" id="evidence">
+  <div class="wrap">
+    <span class="eyebrow">Experimental Verification</span>
+    <h2>Every engineering layer cooled more</h2>
+    <p>Direct solar exposure trials measured internal temperature reduction against an uninsulated baseline. The dashed terracotta line marks our <b>5.0 °C</b> capstone target.</p>
+
+    <div class="bars" id="bars" role="img" aria-label="Cooling bar chart: EPS 5.0, XPS 5.9, XPS box plus reed 8.9, plus 45 degree channels 10.5 degrees Celsius">
+      <div class="bar-row"><span>EPS foam</span><div class="bar-track"><i class="bar-fill" style="--w:41.7%">5.0 °C</i><u class="bar-goal"></u></div></div>
+      <div class="bar-row"><span>XPS foam</span><div class="bar-track"><i class="bar-fill" style="--w:49.2%">5.9 °C</i><u class="bar-goal"></u></div></div>
+      <div class="bar-row"><span>XPS box + Giant Reed</span><div class="bar-track"><i class="bar-fill" style="--w:74.2%">8.9 °C</i><u class="bar-goal"></u></div></div>
+      <div class="bar-row"><span><b>THERMODUCE (+45° channels)</b></span><div class="bar-track win"><i class="bar-fill" style="--w:87.5%">10.5 °C</i><u class="bar-goal"></u></div></div>
+    </div>
+
+    <div style="margin-top:2.4rem">
+      <span class="eyebrow">Scientific Deep Dive</span>
+      <div class="tabs-bar" role="tablist" aria-label="Physics and build tabs">
+        <button class="pill active" type="button" role="tab" aria-selected="true" data-tab="fourier">1. Fourier Conduction</button>
+        <button class="pill" type="button" role="tab" aria-selected="false" data-tab="geometry">2. 45° Channel Geometry</button>
+        <button class="pill" type="button" role="tab" aria-selected="false" data-tab="uv">3. Beer–Lambert UV Shield</button>
+        <button class="pill" type="button" role="tab" aria-selected="false" data-tab="bom">4. Bill of Materials &amp; Build</button>
+      </div>
+      <div class="tab-panel" id="tabPanel" role="tabpanel"></div>
+    </div>
+
+    <h3 style="margin-top:2.6rem">What Failed → How We Fixed It</h3>
+    <div class="iter-grid">
+      <div class="iter-card">
+        <span class="iter-tag hot">Failure 01 · Adhesive Delamination</span>
+        <p style="margin:0">Giant Reed stalks slid off the smooth XPS skin and super glue failed when the prototype was shaken.</p>
+        <span class="iter-tag cool">Engineering Fix</span>
+        <p style="margin:0" class="note">We mechanically roughened the outer XPS surface and switched to <b>MDF fast-bonding adhesive</b> (with hot-melt adhesive for the inner wooden sheets), producing a rigid composite.</p>
+      </div>
+      <div class="iter-card">
+        <span class="iter-tag hot">Failure 02 · Solar UV Photo-Oxidation</span>
+        <p style="margin:0">Exposed XPS foam turns yellow, chalky, and brittle under direct Cairo ultraviolet radiation.</p>
+        <span class="iter-tag cool">Engineering Fix</span>
+        <p style="margin:0" class="note">Cladding all exterior faces with renewable <b>Giant Reed</b> (20–25% lignin) blocks 92% of incident UV while remaining lightweight and locally abundant.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Comparative Benchmark, Al-Asmarat Scaling & UN SDGs -->
+<section class="sec alt-band" id="benchmark">
+  <div class="wrap">
+    <span class="eyebrow">Material Benchmark &amp; Real-World Impact</span>
+    <h2>Why THERMODUCE beats high-cost alternatives</h2>
+    <div class="bench-grid">
+      <div class="card"><h3>Vacuum Panels</h3><p class="note">λ ≤ 0.0045 W/m·K, but costs roughly <b>1.7 million EGP per building</b>—unviable for social housing.</p></div>
+      <div class="card"><h3>Silica Aerogel</h3><p class="note">λ ≈ 0.028 W/m·K, yet complex to synthesize, fragile, and prohibitively expensive at scale.</p></div>
+      <div class="card"><h3>EPS Foam</h3><p class="note">Lower cooling (5.0 °C vs. 5.9 °C for XPS) and degrades rapidly under UV exposure.</p></div>
+      <div class="card featured"><h3 class="cool">THERMODUCE</h3><p class="note">λ = 0.033–0.034 W/m·K, <b>10.5 °C</b> cooling, &gt;60% recycled, low-cost, with 92% natural UV shielding.</p></div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Metric</th><th>25 cm Red Brick</th><th>EPS Foam</th><th class="cool">THERMODUCE</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Heat Transfer Rate (Q)</td><td class="mono hot">6.942 W</td><td class="mono">~0.45 W</td><td class="mono cool"><b>0.393 W</b></td></tr>
+          <tr><td>Thermal Resistance (Rth)</td><td class="mono hot">1.9 K/W</td><td class="mono">~18.5 K/W</td><td class="mono cool"><b>22.6 ± 0.39 K/W</b></td></tr>
+          <tr><td>Temperature Reduction (ΔT)</td><td class="mono">0 °C (Baseline)</td><td class="mono">5.0 ± 0.1 °C</td><td class="mono cool"><b>10.5 ± 0.1 °C</b></td></tr>
+          <tr><td>UV Stability</td><td>High</td><td class="hot">Photo-oxidizes</td><td class="cool"><b>92% Blocked (Reed)</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Interactive Al-Asmarat District Scaling -->
+    <div class="scale-box">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.6rem">
+        <div>
+          <span class="eyebrow">District-Scale Deployment</span>
+          <h3 style="margin:.25rem 0 0">Scaling to Al-Asmarat’s 405 Residential Blocks</h3>
+          <p class="note" style="margin:.2rem 0 0">Each full-scale block measures <b>17.1 m H × 23.5 m W × 25.5 m L</b> (~1,676 m² exterior facade).</p>
+        </div>
+        <span class="mono cool" style="font-weight:700;font-size:1.1rem" id="bldgCountVal">405 Buildings (100%)</span>
+      </div>
+      <div class="ctrl" style="margin:1rem 0 .2rem">
+        <input id="bldgSlider" type="range" min="1" max="405" step="1" value="405" aria-label="Number of Al-Asmarat buildings retrofitted">
+      </div>
+      <div class="scale-grid">
+        <div class="scale-stat"><b id="scaleResidents">18,500</b><span>Residents Protected from Heat Stress</span></div>
+        <div class="scale-stat"><b id="scaleArea">678,700 m²</b><span>Exterior Facade Clad</span></div>
+        <div class="scale-stat"><b id="scalePeak">26.2 °C</b><span>Projected Peak Indoor (from 36.7 °C)</span></div>
+      </div>
+    </div>
+
+    <!-- UN SDGs -->
+    <div class="sdg-grid">
+      <div class="sdg"><b>UN SDG 3</b><h3>Good Health &amp; Well-Being</h3><p class="note">Pulls indoor temperatures back toward the ≤27 °C threshold, reducing cardiovascular strain and sleep disruption.</p></div>
+      <div class="sdg s11"><b>UN SDG 11</b><h3>Sustainable Cities</h3><p class="note">Affordable, &gt;60% recycled passive retrofit tailored for high-density urban resettlement housing.</p></div>
+      <div class="sdg s13"><b>UN SDG 13</b><h3>Climate Action</h3><p class="note">Passive cooling lowers electricity demand and builds resilience against Egypt’s +0.53 °C/decade warming.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Contact Us (Youssef Ibrahim First) -->
+<section class="sec" id="contact">
+  <div class="wrap">
+    <div class="contact-head">
+      <div>
+        <span class="eyebrow">Contact Us</span>
+        <h2>Reach Team THERMODUCE</h2>
+        <p class="note" style="margin:.25rem 0 0">Click any email address to open your mail client directly, or copy it in one tap.</p>
+      </div>
+      <a class="btn" href="mailto:youssef.1026140@stemoctober.moe.edu.eg,abdulrahman.1026097@stemoctober.moe.edu.eg,anas.1026076@stemoctober.moe.edu.eg,mohamed.1026121@stemoctober.moe.edu.eg,omar.1026111@stemoctober.moe.edu.eg?subject=THERMODUCE%20(Team%2010129)%20Inquiry">Email Entire Team ↗</a>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div class="contact-top"><span class="avatar">YI</span><h3>Youssef Ibrahim</h3></div>
+        <div class="contact-row">
+          <a class="contact-mail" href="mailto:youssef.1026140@stemoctober.moe.edu.eg">youssef.1026140@stemoctober.moe.edu.eg</a>
+          <button class="copy-btn" type="button" data-copy="youssef.1026140@stemoctober.moe.edu.eg">Copy</button>
+        </div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-top"><span class="avatar">AA</span><h3>Abdelrahman Atef</h3></div>
+        <div class="contact-row">
+          <a class="contact-mail" href="mailto:abdulrahman.1026097@stemoctober.moe.edu.eg">abdulrahman.1026097@stemoctober.moe.edu.eg</a>
+          <button class="copy-btn" type="button" data-copy="abdulrahman.1026097@stemoctober.moe.edu.eg">Copy</button>
+        </div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-top"><span class="avatar">AA</span><h3>Anas Ahmed</h3></div>
+        <div class="contact-row">
+          <a class="contact-mail" href="mailto:anas.1026076@stemoctober.moe.edu.eg">anas.1026076@stemoctober.moe.edu.eg</a>
+          <button class="copy-btn" type="button" data-copy="anas.1026076@stemoctober.moe.edu.eg">Copy</button>
+        </div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-top"><span class="avatar">MA</span><h3>Mohamed Ali</h3></div>
+        <div class="contact-row">
+          <a class="contact-mail" href="mailto:mohamed.1026121@stemoctober.moe.edu.eg">mohamed.1026121@stemoctober.moe.edu.eg</a>
+          <button class="copy-btn" type="button" data-copy="mohamed.1026121@stemoctober.moe.edu.eg">Copy</button>
+        </div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-top"><span class="avatar">OE</span><h3>Omar Emad</h3></div>
+        <div class="contact-row">
+          <a class="contact-mail" href="mailto:omar.1026111@stemoctober.moe.edu.eg">omar.1026111@stemoctober.moe.edu.eg</a>
+          <button class="copy-btn" type="button" data-copy="omar.1026111@stemoctober.moe.edu.eg">Copy</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer (Youssef Ibrahim First) -->
+<footer>
+  <h3>Team THERMODUCE · 10129</h3>
+  <ul>
+    <li>Youssef Ibrahim</li>
+    <li>Abdelrahman Atef</li>
+    <li>Anas Ahmed</li>
+    <li>Mohamed Ali</li>
+    <li>Omar Emad</li>
+  </ul>
+  <p style="margin:.7rem auto">STEM High School for Boys – 6th of October · Grade 10 Capstone (2026–2027)</p>
+  <p style="margin:.4rem auto">With gratitude to Mr. Atef Othman (School Manager), Mr. Mohamed Bekheet (Capstone Manager), Ms. Dalia (Capstone Leader), and Ms. Alaa (Capstone Teacher).</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+// 1. Theme Toggle (persisted in localStorage)
+(() => {
+  const root = document.documentElement;
+  const btn = document.getElementById('themeBtn');
+  const icon = document.getElementById('themeIcon');
+  const SUN = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>';
+  const MOON = '<path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/>';
+  const getDark = () => {
+    const t = root.getAttribute('data-theme');
+    return t ? t === 'dark' : matchMedia('(prefers-color-scheme:dark)').matches;
+  };
+  const sync = () => { icon.innerHTML = getDark() ? SUN : MOON; };
+  try {
+    const saved = localStorage.getItem('thermoduce-theme');
+    if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+  } catch (e) {}
+  sync();
+  btn.addEventListener('click', () => {
+    const next = getDark() ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('thermoduce-theme', next); } catch (e) {}
+    sync();
+  });
+})();
+
+// 2. Scroll Progress Bar, Scroll-Spy & Hero KPI Count-Up
+(() => {
+  const bar = document.getElementById('progressBar');
+  const links = [...document.querySelectorAll('.nav nav a')];
+  const secs = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+
+  const onScroll = () => {
+    const h = document.documentElement.scrollHeight - innerHeight;
+    bar.style.width = h > 0 ? `${Math.min(100, (scrollY / h) * 100)}%` : '0%';
+    let cur = secs[0]?.id;
+    for (const s of secs) if (s.getBoundingClientRect().top <= 140) cur = s.id;
+    links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur));
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  if (!reduce) {
+    document.querySelectorAll('.kpi-num[data-count]').forEach(el => {
+      const target = parseFloat(el.dataset.count);
+      const dec = parseInt(el.dataset.dec, 10);
+      const suf = el.dataset.suf || '';
+      const start = performance.now();
+      const tick = now => {
+        const p = Math.min(1, (now - start) / 900);
+        const ease = 1 - Math.pow(1 - p, 3);
+        el.textContent = (target * ease).toFixed(dec) + suf;
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    });
+  }
+})();
+
+// 3. Interactive Three.js 3D Prototype (4 Thin Wooden Side Sheets + 44 All-Face Angled Channels + Heat Flow Particles)
+(() => {
+  const V = document.getElementById('viewer');
+  const el = document.getElementById('gl');
+  const sl = document.getElementById('ex');
+  const tag = document.getElementById('tag');
+  const dimReadout = document.getElementById('dimReadout');
+  const modeBtns = [...document.querySelectorAll('.hud-modes [data-view]')];
+  const autoBtn = document.getElementById('autoRotBtn');
+  const resetBtn = document.getElementById('resetView');
+
+  let R;
+  try { R = new THREE.WebGLRenderer({ antialias: true, alpha: true }); }
+  catch (e) { V.classList.add('nogl'); return; }
+  R.setPixelRatio(Math.min(devicePixelRatio, 2));
+  el.appendChild(R.domElement);
+
+  const S = new THREE.Scene();
+  const C = new THREE.PerspectiveCamera(32, 1, 1, 600);
+  S.add(new THREE.HemisphereLight(0xffffff, 0x8a7a5a, 1.0));
+  const D = new THREE.DirectionalLight(0xffffff, 0.9);
+  D.position.set(32, 54, 28);
+  S.add(D);
+
+  const makeWoodTex = () => {
+    const c = document.createElement('canvas'); c.width = 256; c.height = 128;
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = '#9c6838'; ctx.fillRect(0, 0, 256, 128);
+    for (let i = 0; i < 90; i++) {
+      ctx.fillStyle = i % 2 === 0 ? 'rgba(68,40,16,.16)' : 'rgba(225,180,125,.14)';
+      ctx.fillRect(0, (i * 1.45) % 128, 256, 1 + (i % 2));
+    }
+    return new THREE.CanvasTexture(c);
+  };
+  const makeReedTex = () => {
+    const c = document.createElement('canvas'); c.width = 64; c.height = 256;
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = '#cfa95e'; ctx.fillRect(0, 0, 64, 256);
+    for (let i = 0; i < 36; i++) {
+      ctx.fillStyle = i % 2 === 0 ? 'rgba(145,110,48,.22)' : 'rgba(246,232,190,.22)';
+      ctx.fillRect((i * 1.8) % 64, 0, 1.4, 256);
+    }
+    [64, 128, 192].forEach(y => {
+      ctx.fillStyle = '#8d6b32'; ctx.fillRect(0, y - 2, 64, 4);
+      ctx.fillStyle = '#f0e2b8'; ctx.fillRect(0, y + 2, 64, 2);
+    });
+    return new THREE.CanvasTexture(c);
+  };
+
+  const xm = new THREE.MeshStandardMaterial({ color: 0x3b86d1, roughness: 0.55 });
+  const rm = new THREE.MeshStandardMaterial({ map: makeReedTex(), roughness: 0.72 });
+  const wm = new THREE.MeshStandardMaterial({ map: makeWoodTex(), roughness: 0.82 });
+  const we = new THREE.LineBasicMaterial({ color: 0x563517, transparent: true, opacity: 0.42 });
+  const cm = new THREE.MeshBasicMaterial({ color: 0x2dd4bf });
+
+  const G = new THREE.Group();
+  S.add(G);
+  const mk = () => { const g = new THREE.Group(); G.add(g); return g; };
+  const xF = mk(), xB = mk(), xR = mk(), xL = mk(), lid = mk();
+  const rF = mk(), rB = mk(), rR = mk(), rL = mk(), rT = mk();
+  const woodCore = mk();
+  const allGroups = [xF, xB, xR, xL, lid, rF, rB, rR, rL, rT, woodCore];
+
+  // Heat Flow Particles
+  const heatGroup = new THREE.Group();
+  S.add(heatGroup);
+  const particles = [];
+  const pGeo = new THREE.SphereGeometry(0.45, 8, 8);
+  const pMatHot = new THREE.MeshBasicMaterial({ color: 0xfb923c });
+  const pMatCool = new THREE.MeshBasicMaterial({ color: 0x2dd4bf });
+  for (let i = 0; i < 42; i++) {
+    const m = new THREE.Mesh(pGeo, i % 5 === 0 ? pMatCool : pMatHot);
+    const seed = {
+      mesh: m,
+      x: (Math.random() - 0.5) * 24,
+      y: Math.random() * 14 - 4,
+      z: 22 + Math.random() * 26,
+      speed: 10 + Math.random() * 8,
+      deflect: i % 5 !== 0,
+      dx: (Math.random() - 0.5) * 14,
+      dy: (Math.random() - 0.5) * 10
+    };
+    m.position.set(seed.x, seed.y, seed.z);
+    heatGroup.add(m);
+    particles.push(seed);
+  }
+  heatGroup.visible = false;
+
+  const clearGroup = g => {
+    while (g.children.length) {
+      const ch = g.children.pop();
+      if (ch.geometry) ch.geometry.dispose();
+    }
+  };
+
+  let modelSpan = 21, showReedFlag = true, showChFlag = true, zoomFactor = 1.0, autoRotate = true;
+
+  window.update3DModel = (p = {}) => {
+    const scale = p.scale ?? 1.0;
+    const thick = p.thick ?? 5.0;
+    const angleDeg = p.angle ?? 45;
+    const mat = p.mat ?? 'xps';
+    showChFlag = p.channelsOn !== undefined ? p.channelsOn : true;
+    showReedFlag = p.reedOn !== undefined ? p.reedOn : true;
+
+    allGroups.forEach(clearGroup);
+    if (mat === 'eps') xm.color.setHex(0xd8e2ea);
+    else if (mat === 'brick') xm.color.setHex(0xb85234);
+    else xm.color.setHex(0x3b86d1);
+
+    const innerW = 16 * scale, innerD = 14 * scale, bodyH = 9 * scale;
+    const W = innerW + 2 * thick, D = innerD + 2 * thick, totalH = bodyH + thick;
+    G.position.y = -totalH / 2;
+    modelSpan = Math.max(W, D, totalH) * 0.84;
+    if (dimReadout) dimReadout.textContent = `${W.toFixed(0)}×${D.toFixed(0)}×${totalH.toFixed(0)} cm`;
+
+    const bx = (w, h, d, m, x, y, z, grp) => {
+      const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m);
+      o.position.set(x, y, z); grp.add(o);
+    };
+
+    // 1. XPS 4 Side Walls + Top Lid
+    bx(W, bodyH, thick, xm, 0, bodyH / 2, (innerD + thick) / 2, xF);
+    bx(W, bodyH, thick, xm, 0, bodyH / 2, -(innerD + thick) / 2, xB);
+    bx(thick, bodyH, innerD, xm, (innerW + thick) / 2, bodyH / 2, 0, xR);
+    bx(thick, bodyH, innerD, xm, -(innerW + thick) / 2, bodyH / 2, 0, xL);
+    bx(W, thick, D, xm, 0, bodyH + thick / 2, 0, lid);
+
+    // 2. Four Thin Wooden Side Sheets (0.45 cm thick, hollow center & open top)
+    const wt = 0.45;
+    const addWood = (w, h, d, x, y, z) => {
+      const geo = new THREE.BoxGeometry(w, h, d);
+      const mesh = new THREE.Mesh(geo, wm);
+      mesh.position.set(x, y, z);
+      mesh.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo), we));
+      woodCore.add(mesh);
+    };
+    addWood(innerW, bodyH - 0.05, wt, 0, bodyH / 2, innerD / 2 - wt / 2);
+    addWood(innerW, bodyH - 0.05, wt, 0, bodyH / 2, -innerD / 2 + wt / 2);
+    addWood(wt, bodyH - 0.05, innerD - 2 * wt, innerW / 2 - wt / 2, bodyH / 2, 0);
+    addWood(wt, bodyH - 0.05, innerD - 2 * wt, -innerW / 2 + wt / 2, bodyH / 2, 0);
+
+    // 3. Giant Reed Rods (48 vertical wall rods + 11 horizontal lid rods)
+    const rRad = Math.max(0.68, 0.95 * scale);
+    const cg = new THREE.CylinderGeometry(rRad, rRad, bodyH, 10);
+    const tg = new THREE.CylinderGeometry(rRad, rRad, W, 10);
+    const rod = (g, x, z) => { const o = new THREE.Mesh(cg, rm); o.position.set(x, bodyH / 2, z); g.add(o); };
+    for (let i = 0; i < 12; i++) {
+      const a = -W / 2 + rRad + i * ((W - 2 * rRad) / 11);
+      const b = -D / 2 + rRad + i * ((D - 2 * rRad) / 11);
+      rod(rF, a, D / 2 + rRad * 0.95);
+      rod(rB, a, -D / 2 - rRad * 0.95);
+      rod(rR, W / 2 + rRad * 0.95, b);
+      rod(rL, -W / 2 - rRad * 0.95, b);
+    }
+    for (let i = 0; i < 11; i++) {
+      const o = new THREE.Mesh(tg, rm);
+      o.rotation.z = Math.PI / 2;
+      o.position.set(0, bodyH + thick + rRad * 0.95, -D / 2 + rRad + i * ((D - 2 * rRad) / 10));
+      rT.add(o);
+    }
+
+    // 4. 44 Angled Air Channels across ALL 4 SIDE WALLS + TOP LID
+    const rad = angleDeg * Math.PI / 180;
+    const chLen = thick / Math.max(0.45, Math.cos(rad));
+    const chGeo = new THREE.CylinderGeometry(0.24 * Math.sqrt(scale), 0.24 * Math.sqrt(scale), chLen, 8);
+
+    // Lid: 16 channels
+    for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) {
+      const o = new THREE.Mesh(chGeo, cm);
+      o.position.set((-0.32 + i * 0.213) * W, bodyH + thick / 2, (-0.32 + j * 0.213) * D);
+      o.rotation.z = rad; lid.add(o);
+    }
+    // Front & Back: 8 channels each
+    const zF = (innerD + thick) / 2;
+    for (let i = 0; i < 4; i++) for (let r = 0; r < 2; r++) {
+      const x = (-0.34 + i * 0.226) * W, y = (0.3 + r * 0.4) * bodyH;
+      const oF = new THREE.Mesh(chGeo, cm); oF.position.set(x, y, zF); oF.rotation.x = Math.PI / 2 - rad; xF.add(oF);
+      const oB = new THREE.Mesh(chGeo, cm); oB.position.set(x, y, -zF); oB.rotation.x = Math.PI / 2 + rad; xB.add(oB);
+    }
+    // Right & Left: 6 channels each
+    const xRight = (innerW + thick) / 2;
+    for (let i = 0; i < 3; i++) for (let r = 0; r < 2; r++) {
+      const z = (-0.28 + i * 0.28) * innerD, y = (0.3 + r * 0.4) * bodyH;
+      const oR = new THREE.Mesh(chGeo, cm); oR.position.set(xRight, y, z); oR.rotation.z = Math.PI / 2 - rad; xR.add(oR);
+      const oL = new THREE.Mesh(chGeo, cm); oL.position.set(-xRight, y, z); oL.rotation.z = Math.PI / 2 + rad; xL.add(oL);
+    }
+  };
+
+  // Contact Ground Shadow
+  const cv = document.createElement('canvas'); cv.width = cv.height = 128;
+  const x2 = cv.getContext('2d'), gr = x2.createRadialGradient(64, 64, 0, 64, 64, 64);
+  gr.addColorStop(0, 'rgba(0,0,0,.3)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+  x2.fillStyle = gr; x2.fillRect(0, 0, 128, 128);
+  const sh = new THREE.Mesh(new THREE.PlaneGeometry(72, 72), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(cv), transparent: true, depthWrite: false }));
+  sh.rotation.x = -Math.PI / 2; sh.position.y = -7.2; S.add(sh);
+
+  window.update3DModel();
+
+  const MODES = {
+    assembled: { ex: 0,    reed: 1,    xps: 1,    ch: 0, wood: 1,    p: 0.42, heat: 0 },
+    exploded:  { ex: 0.9,  reed: 1,    xps: 1,    ch: 1, wood: 1,    p: 0.56, heat: 0 },
+    reed:      { ex: 0.85, reed: 1,    xps: 0.22, ch: 0, wood: 0.22, p: 0.42, heat: 0 },
+    xps:       { ex: 0.85, reed: 0.08, xps: 1,    ch: 0, wood: 1,    p: 0.78, heat: 0 },
+    xray:      { ex: 0,    reed: 0.08, xps: 0.25, ch: 1, wood: 0.85, p: 0.84, heat: 0 },
+    heatflow:  { ex: 0.2,  reed: 0.85, xps: 0.55, ch: 1, wood: 0.9,  p: 0.46, heat: 1 }
+  };
+  const cur = { ...MODES.assembled }, tgt = { ...cur };
+  let yaw = -0.6, tgtYaw = null, vyaw = 0, drag = false, idle = 0, dist = 92, lx = 0, ly = 0;
+  const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+  window.setMode = (m, label) => {
+    if (!MODES[m]) return;
+    Object.assign(tgt, MODES[m]);
+    sl.value = Math.round(tgt.ex * 100);
+    if (label) tag.textContent = label;
+    modeBtns.forEach(b => b.classList.toggle('active', b.dataset.view === m));
+    heatGroup.visible = m === 'heatflow';
+  };
+  modeBtns.forEach(b => b.addEventListener('click', () => window.setMode(b.dataset.view, b.dataset.label)));
+  autoBtn.addEventListener('click', () => { autoRotate = !autoRotate; autoBtn.classList.toggle('active', autoRotate); });
+  resetBtn.addEventListener('click', () => { window.setMode('assembled', 'Assembled THERMODUCE Prototype'); tgtYaw = -0.6; zoomFactor = 1.0; vyaw = 0; });
+  document.getElementById('zoomIn').addEventListener('click', () => { zoomFactor = Math.max(0.65, zoomFactor - 0.12); });
+  document.getElementById('zoomOut').addEventListener('click', () => { zoomFactor = Math.min(1.5, zoomFactor + 0.12); });
+  sl.oninput = () => { tgt.ex = sl.value / 100; };
+
+  const fit = () => {
+    const w = el.clientWidth || 1, h = el.clientHeight || 1;
+    R.setSize(w, h, false); C.aspect = w / h; C.updateProjectionMatrix();
+  };
+  new ResizeObserver(fit).observe(el); fit();
+
+  el.addEventListener('pointerdown', e => { drag = true; tgtYaw = null; lx = e.clientX; ly = e.clientY; vyaw = 0; el.setPointerCapture(e.pointerId); });
+  el.addEventListener('pointermove', e => {
+    if (!drag) return;
+    const dx = e.clientX - lx, dy = e.clientY - ly; lx = e.clientX; ly = e.clientY;
+    yaw += dx * 0.01; vyaw = dx * 0.01;
+    if (e.pointerType === 'mouse') tgt.p = Math.max(0.1, Math.min(1.4, tgt.p + dy * 0.008));
+    idle = 0;
+  });
+  const up = () => { drag = false; idle = 0; };
+  el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+
+  const op = (m, o) => { m.opacity = o; m.transparent = o < 0.99; m.depthWrite = o > 0.5; m.visible = o > 0.02; };
+  let vis = true, last = performance.now();
+  new IntersectionObserver(e => { vis = e[0].isIntersecting; }).observe(V);
+
+  const loop = t => {
+    requestAnimationFrame(loop);
+    if (!vis || document.hidden) return;
+    const dt = Math.min((t - last) / 1000, 0.05); last = t;
+    const k = reduce ? 1 : 1 - Math.pow(0.0005, dt);
+    for (const n in cur) cur[n] += (tgt[n] - cur[n]) * k;
+
+    const e = cur.ex;
+    xF.position.z = 3.2 * e; xB.position.z = -3.2 * e; xR.position.x = 3.2 * e; xL.position.x = -3.2 * e;
+    rF.position.z = 9.2 * e; rB.position.z = -9.2 * e; rR.position.x = 9.2 * e; rL.position.x = -9.2 * e;
+    lid.position.y = 9.5 * e; rT.position.y = 16.5 * e;
+
+    op(xm, cur.xps); op(rm, showReedFlag ? cur.reed : 0); op(wm, cur.wood); op(cm, showChFlag ? cur.ch : 0);
+    we.opacity = 0.42 * cur.wood; we.visible = cur.wood > 0.05;
+
+    if (heatGroup.visible && !reduce) {
+      for (const p of particles) {
+        p.z -= p.speed * dt;
+        if (p.deflect && p.z < 14.5) {
+          p.x += p.dx * dt * 1.4; p.y += p.dy * dt * 1.4;
+          if (Math.abs(p.x) > 22 || p.z < 10) { p.z = 34 + Math.random() * 14; p.x = (Math.random() - 0.5) * 22; p.y = Math.random() * 14 - 4; }
+        } else if (!p.deflect && p.z < 13) {
+          p.z += p.speed * dt * 0.72; // Slowed inside XPS
+          if (p.z < 6) { p.z = 34 + Math.random() * 14; p.x = (Math.random() - 0.5) * 18; }
+        }
+        p.mesh.position.set(p.x, p.y, p.z);
+      }
+    }
+
+    if (!drag) {
+      if (tgtYaw !== null) {
+        yaw += (tgtYaw - yaw) * k;
+        if (Math.abs(tgtYaw - yaw) < 0.005) { yaw = tgtYaw; tgtYaw = null; }
+      } else {
+        idle += dt;
+        if (Math.abs(vyaw) > 0.0005) { yaw += vyaw; vyaw *= 0.94; }
+        else if (!reduce && autoRotate && idle > 1.2) yaw += dt * 0.34;
+      }
+    }
+
+    const vf = C.fov * Math.PI / 180, hf = 2 * Math.atan(Math.tan(vf / 2) * C.aspect);
+    const want = ((modelSpan + 10 * e) / Math.sin(Math.min(vf, hf) / 2)) * zoomFactor;
+    dist += (want - dist) * k;
+    const p = cur.p;
+    C.position.set(Math.sin(yaw) * Math.cos(p) * dist, Math.sin(p) * dist, Math.cos(yaw) * Math.cos(p) * dist);
+    C.lookAt(0, 0, 0);
+    R.render(S, C);
+  };
+  requestAnimationFrame(loop);
+
+  const so = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) window.setMode(e.target.dataset.mode, e.target.dataset.tag);
+  }), { rootMargin: '-45% 0px -45% 0px' });
+  document.querySelectorAll('.step').forEach(s => so.observe(s));
+})();
+
+// 4. Interactive Thermal & Prototype Engineering Lab
+(() => {
+  const elTemp = document.getElementById('labTemp');
+  const elScale = document.getElementById('labScale');
+  const elThick = document.getElementById('labThick');
+  const elAngle = document.getElementById('labAngle');
+  const elChOn = document.getElementById('labChOn');
+  const elReedOn = document.getElementById('labReedOn');
+  const matBtns = [...document.querySelectorAll('.seg-group [data-mat]')];
+  const presetBtns = [...document.querySelectorAll('.presets [data-preset]')];
+
+  const state = { temp: 35, scale: 1.0, thick: 5.0, mat: 'xps', chOn: true, angle: 45, reedOn: true };
+  const PRESETS = {
+    summer:   { temp: 35, scale: 1.0, thick: 5.0,  mat: 'xps', chOn: true,  angle: 45, reedOn: true },
+    heatwave: { temp: 42, scale: 1.0, thick: 5.0,  mat: 'xps', chOn: true,  angle: 45, reedOn: true },
+    spring:   { temp: 28, scale: 1.0, thick: 5.0,  mat: 'xps', chOn: true,  angle: 45, reedOn: true },
+    baseline: { temp: 35, scale: 1.0, thick: 5.0,  mat: 'xps', chOn: false, angle: 0,  reedOn: true },
+    double:   { temp: 40, scale: 1.0, thick: 10.0, mat: 'xps', chOn: true,  angle: 45, reedOn: true }
+  };
+
+  const renderDiurnal = (outdoorPeak, drop) => {
+    const hrs = [0, 3, 6, 9, 12, 15, 18, 21, 24];
+    const curve = h => outdoorPeak - 4.5 + 4.5 * Math.sin(((h - 9) / 24) * Math.PI * 2);
+    const mapX = h => 28 + (h / 24) * 260;
+    const mapY = t => 126 - ((t - 18) / 32) * 106;
+    const pts = fn => hrs.map(h => `${mapX(h).toFixed(1)},${mapY(fn(h)).toFixed(1)}`).join(' ');
+    const y27 = mapY(27).toFixed(1);
+    document.getElementById('diurnalSvg').innerHTML = `
+      <svg viewBox="0 0 300 146">
+        <line x1="28" y1="${y27}" x2="288" y2="${y27}" stroke="var(--cool)" stroke-width="1.2" stroke-dasharray="4 3"/>
+        <text x="24" y="${y27}" text-anchor="end" fill="var(--cool)" font-size="8" font-family="JetBrains Mono">27°</text>
+        <polyline fill="none" stroke="var(--mute)" stroke-width="1.5" stroke-dasharray="2 2" points="${pts(h => curve(h))}"/>
+        <polyline fill="none" stroke="var(--heat)" stroke-width="2.2" points="${pts(h => curve(h) + 3.0)}"/>
+        <polyline fill="none" stroke="var(--cool)" stroke-width="2.6" points="${pts(h => Math.max(19, curve(h) + 3.0 - drop))}"/>
+        <text x="28" y="140" fill="var(--mute)" font-size="8" font-family="JetBrains Mono">00:00</text>
+        <text x="158" y="140" text-anchor="middle" fill="var(--mute)" font-size="8" font-family="JetBrains Mono">12:00</text>
+        <text x="288" y="140" text-anchor="end" fill="var(--mute)" font-size="8" font-family="JetBrains Mono">24:00</text>
+      </svg>`;
+  };
+
+  const renderCross = () => {
+    const coreW = Math.round(44 + (state.thick - 2) * 6.5);
+    const xCore = state.reedOn ? 78 : 52;
+    const xWood = xCore + coreW + 5;
+    const dy = Math.min(28, Math.round(Math.tan(state.angle * Math.PI / 180) * 24));
+    const fill = state.mat === 'eps' ? 'var(--mute)' : state.mat === 'brick' ? 'var(--heat)' : 'var(--xps)';
+    const ch = (state.chOn && state.mat !== 'brick') ? `
+      <line x1="${xCore + 7}" y1="34" x2="${xCore + coreW - 7}" y2="${34 + dy}" stroke="var(--card)" stroke-width="2.6" stroke-linecap="round"/>
+      <line x1="${xCore + 7}" y1="78" x2="${xCore + coreW - 7}" y2="${Math.min(114, 78 + dy)}" stroke="var(--card)" stroke-width="2.6" stroke-linecap="round"/>` : '';
+    const reed = state.reedOn ? `
+      <rect x="48" y="20" width="24" height="98" rx="6" fill="var(--reed)" opacity=".88"/>
+      <text x="60" y="132" text-anchor="middle" fill="var(--ink)" font-size="8">Reed</text>` : '';
+    document.getElementById('crossSvg').innerHTML = `
+      <svg viewBox="0 0 220 144">
+        <line x1="10" y1="38" x2="42" y2="50" stroke="var(--heat)" stroke-width="1.8" stroke-dasharray="3 2"/>
+        <line x1="10" y1="76" x2="42" y2="82" stroke="var(--heat)" stroke-width="1.8" stroke-dasharray="3 2"/>
+        ${reed}
+        <rect x="${xCore}" y="20" width="${coreW}" height="98" rx="5" fill="${fill}" opacity=".86"/>
+        ${ch}
+        <text x="${xCore + coreW / 2}" y="132" text-anchor="middle" fill="var(--ink)" font-size="8">${state.mat.toUpperCase()}</text>
+        <rect x="${xWood}" y="20" width="10" height="98" rx="2" fill="var(--wood)"/>
+        <text x="${xWood + 5}" y="132" text-anchor="middle" fill="var(--ink)" font-size="8">Wood</text>
+      </svg>`;
+  };
+
+  const compute = () => {
+    const { temp, scale, thick, mat, chOn, angle, reedOn } = state;
+    const brickIndoor = temp + 3.0;
+    const W = 16 * scale + 2 * thick, D = 14 * scale + 2 * thick, H = 9 * scale + thick;
+    const rad = angle * Math.PI / 180;
+    const effPath = (chOn && mat !== 'brick') ? thick / Math.cos(rad) : thick;
+
+    let rth;
+    if (mat === 'brick') rth = 1.9 * (thick / 5.0) / (scale * scale);
+    else {
+      const mF = mat === 'xps' ? 1.0 : 0.8375;
+      const cF = chOn ? (1 + 0.1798 * Math.sin(rad) / Math.sin(Math.PI / 4)) : 1.0;
+      const rF = reedOn ? 1.0 : 0.94;
+      rth = (22.6 / 1.1798) * mF * (thick / 5.0) * cF * rF / (scale * scale);
+    }
+    const q = mat === 'brick' ? 6.942 * (5.0 / thick) * (scale * scale) : (0.393 * 22.6) / rth;
+
+    let drop = 0;
+    if (mat !== 'brick') {
+      const baseDrop = mat === 'xps' ? 8.9 : 7.5;
+      const chBoost = chOn ? 1.6 * (Math.sin(rad) / Math.sin(Math.PI / 4)) : 0;
+      const reedPen = reedOn ? 0 : -0.9;
+      drop = Math.max(0.5, (baseDrop + chBoost + reedPen) * Math.pow(thick / 5.0, 0.52));
+    }
+    const thermoIndoor = Math.max(19, brickIndoor - drop);
+    const baseXpsIndoor = Math.max(19, brickIndoor - 8.9);
+
+    const mass = Math.round(((mat === 'brick' ? 1600 : mat === 'eps' ? 320 : 480) * (thick / 5.0) + 220 + (reedOn ? 250 : 0)) * scale * scale);
+    const vol = Math.round(2016 * Math.pow(scale, 3));
+
+    document.getElementById('labTempVal').textContent = `${temp.toFixed(1)} °C`;
+    document.getElementById('labScaleVal').textContent = `${scale.toFixed(2)}× (${W.toFixed(0)}×${D.toFixed(0)}×${H.toFixed(0)} cm)`;
+    document.getElementById('labThickVal').textContent = `${thick.toFixed(1)} cm`;
+    document.getElementById('svgThickTag').textContent = `${thick.toFixed(1)} cm`;
+    document.getElementById('labAngleVal').textContent = `${angle}°`;
+    elAngle.disabled = !chOn || mat === 'brick';
+    document.getElementById('reedStatusTxt').textContent = reedOn ? '92% UV blocked · High weatherability' : '100% UV exposed · Risk of XPS brittleness';
+
+    document.getElementById('outBrick').textContent = `${brickIndoor.toFixed(1)} °C`;
+    document.getElementById('outBaseXps').textContent = `${baseXpsIndoor.toFixed(1)} °C`;
+    document.getElementById('outThermo').textContent = `${thermoIndoor.toFixed(1)} °C`;
+
+    const hp = document.getElementById('healthPill');
+    if (thermoIndoor <= 27.0) { hp.textContent = '≤27 °C Safe Zone'; hp.className = 'health-pill safe'; }
+    else if (thermoIndoor <= 30.0) { hp.textContent = '27–30 °C Moderate'; hp.className = 'health-pill mod'; }
+    else { hp.textContent = '>30 °C Heat Stress'; hp.className = 'health-pill risk'; }
+
+    document.getElementById('telQ').textContent = `${q.toFixed(3)} W`;
+    document.getElementById('telRth').textContent = `${rth.toFixed(1)} K/W`;
+    document.getElementById('telPath').textContent = `${effPath.toFixed(2)} cm`;
+    document.getElementById('telPathSub').textContent = (chOn && mat !== 'brick') ? `L / cos(${angle}°)` : 'Direct path';
+    document.getElementById('telUV').textContent = reedOn ? '92%' : '0%';
+    document.getElementById('telUVSub').textContent = reedOn ? '8% gap transmittance' : '100% UV exposure';
+    document.getElementById('telMass').textContent = `${mass.toLocaleString()} g`;
+    const ms = document.getElementById('telMassSub');
+    ms.textContent = mass <= 5000 ? 'Pass (< 5 kg)' : 'Exceeds 5 kg'; ms.className = mass <= 5000 ? 'pass' : 'over';
+    document.getElementById('telVol').textContent = `${vol.toLocaleString()} cm³`;
+    const vs = document.getElementById('telVolSub');
+    vs.textContent = vol <= 6000 ? 'Pass (< 6 L)' : 'Exceeds 6 L'; vs.className = vol <= 6000 ? 'pass' : 'over';
+
+    renderDiurnal(temp, drop);
+    renderCross();
+    if (window.update3DModel) window.update3DModel({ scale, thick, angle, mat, channelsOn: chOn && mat !== 'brick', reedOn });
+  };
+
+  const sync = () => {
+    elTemp.value = state.temp; elScale.value = state.scale; elThick.value = state.thick;
+    elAngle.value = state.angle; elChOn.checked = state.chOn; elReedOn.checked = state.reedOn;
+    matBtns.forEach(b => b.classList.toggle('active', b.dataset.mat === state.mat));
+  };
+  const clearP = () => presetBtns.forEach(b => b.classList.remove('active'));
+
+  elTemp.oninput = () => { state.temp = parseFloat(elTemp.value); clearP(); compute(); };
+  elScale.oninput = () => { state.scale = parseFloat(elScale.value); clearP(); compute(); };
+  elThick.oninput = () => { state.thick = parseFloat(elThick.value); clearP(); compute(); };
+  elAngle.oninput = () => { state.angle = parseFloat(elAngle.value); clearP(); compute(); };
+  elChOn.onchange = () => { state.chOn = elChOn.checked; clearP(); compute(); };
+  elReedOn.onchange = () => { state.reedOn = elReedOn.checked; clearP(); compute(); };
+  matBtns.forEach(b => b.addEventListener('click', () => { state.mat = b.dataset.mat; sync(); clearP(); compute(); }));
+  presetBtns.forEach(b => b.addEventListener('click', () => {
+    Object.assign(state, PRESETS[b.dataset.preset]);
+    presetBtns.forEach(x => x.classList.toggle('active', x === b));
+    sync(); compute();
+  }));
+  document.getElementById('labReset').addEventListener('click', () => {
+    Object.assign(state, PRESETS.summer);
+    presetBtns.forEach(x => x.classList.toggle('active', x.dataset.preset === 'summer'));
+    sync(); compute();
+  });
+  document.getElementById('labSync3D').addEventListener('click', () => {
+    document.getElementById('story').scrollIntoView({ behavior: 'smooth' });
+    if (window.setMode) window.setMode('xray', 'Layer 3 · 45° Air Channels (44 total)');
+  });
+  sync(); compute();
+})();
+
+// 5. Evidence Bars, Physics Tabs, District Scaler & Copy Buttons
+const barsEl = document.getElementById('bars');
+new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { barsEl.classList.add('in'); o.disconnect(); } }, { threshold: 0.35 }).observe(barsEl);
+
+(() => {
+  const panel = document.getElementById('tabPanel');
+  const tabs = [...document.querySelectorAll('.tabs-bar [data-tab]')];
+  const DATA = {
+    fourier: `<span class="tab-badge">Q = λ · A · ΔT / L · Rth = ΔT / Q</span><h3>1. Fourier Conduction</h3><p>Closed-cell Extruded Polystyrene (λ = 0.033–0.034 W/m·K) at 5.0 cm thickness restricts heat transfer to just <b>0.393 W</b>—nearly 18× lower than Al-Asmarat’s 25 cm red brick walls (<b>6.942 W</b>).</p><div class="spec-grid"><div class="spec-item"><b>22.6 ± 0.39 K/W</b><br><span class="note">THERMODUCE thermal resistance</span></div><div class="spec-item"><b>1.9 K/W</b><br><span class="note">Uninsulated 25 cm red brick</span></div><div class="spec-item"><b>5.9 °C vs. 5.0 °C</b><br><span class="note">XPS outperformed EPS in sun test</span></div></div>`,
+    geometry: `<span class="tab-badge">Leff = L / cos(45°) = 7.07 cm · D ≤ 2 mm</span><h3>2. 45° Channel Geometry</h3><p>Drilling 44 narrow channels (16 in the lid + 28 across all four side walls) at 45° traps still air (λ = 0.024 W/m·K), suppresses internal convection, extends the path by 41.4%, and blocks direct line-of-sight radiation.</p><div class="spec-grid"><div class="spec-item"><b>8.9 °C → 10.5 °C</b><br><span class="note">Measured cooling boost</span></div><div class="spec-item"><b>5.0 cm spacing</b><br><span class="note">Prevents channel overlap (x ≥ L·tan 45°)</span></div><div class="spec-item"><b>All 5 faces</b><br><span class="note">4 vertical walls + overhanging lid</span></div></div>`,
+    uv: `<span class="tab-badge">Twall = e^(−α·t) ≈ 0 · τbeam = 0.0801 (8%)</span><h3>3. Beer–Lambert UV Shield</h3><p>Giant Reed’s 20–25% lignin matrix with ferulic and p-coumaric acids absorbs UV so direct stalk transmission is near zero. At Al-Asmarat’s 6.556° solar zenith angle, gap transmittance is limited to 8% (<b>92% UV blocked</b>).</p><div class="spec-grid"><div class="spec-item"><b>59 stalks total</b><br><span class="note">48 vertical wall rods + 11 lid rods</span></div><div class="spec-item"><b>Renewable</b><br><span class="note">Fast-growing local perennial grass</span></div><div class="spec-item"><b>MDF adhesive</b><br><span class="note">Bonded to roughened XPS skin</span></div></div>`,
+    bom: `<span class="tab-badge">26 × 24 × 14 cm · 950 ± 3 g · 2,016 ± 14.4 cm³</span><h3>4. Bill of Materials &amp; Build</h3><p>Engineered to satisfy all STEM Grade 10 Capstone constraints (&lt;5 kg mass, &lt;6 L volume, &gt;60% recycled materials) using accessible local components.</p><div class="spec-grid"><div class="spec-item"><b>XPS Box &amp; Lid</b><br><span class="note">2×(9×26), 2×(9×14), 1×(26×24) cm, 5 cm thick</span></div><div class="spec-item"><b>4 Thin Wood Sheets</b><br><span class="note">2×(9×14) + 2×(9×16) cm inner side walls</span></div><div class="spec-item"><b>Adhesives</b><br><span class="note">MDF fast adhesive + hot-melt glue stick</span></div></div>`
+  };
+  const show = k => {
+    panel.innerHTML = DATA[k];
+    tabs.forEach(t => { const on = t.dataset.tab === k; t.classList.toggle('active', on); t.setAttribute('aria-selected', on); });
+  };
+  tabs.forEach(t => t.addEventListener('click', () => show(t.dataset.tab)));
+  show('fourier');
+})();
+
+(() => {
+  const sl = document.getElementById('bldgSlider');
+  const update = () => {
+    const n = parseInt(sl.value, 10);
+    const pct = Math.round((n / 405) * 100);
+    const res = Math.round((n / 405) * 18500);
+    const area = Math.round(n * 1675.8);
+    document.getElementById('bldgCountVal').textContent = `${n} Building${n > 1 ? 's' : ''} (${pct}%)`;
+    document.getElementById('scaleResidents').textContent = res.toLocaleString();
+    document.getElementById('scaleArea').textContent = `${area.toLocaleString()} m²`;
+  };
+  sl.addEventListener('input', update);
+  update();
+})();
+
+document.querySelectorAll('.copy-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const ta = document.createElement('textarea');
+    ta.value = btn.dataset.copy;
+    ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    btn.textContent = 'Copied'; btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 1500);
+  });
+});
+</script>
+</body>
+</html>
